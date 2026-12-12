@@ -1,14 +1,11 @@
 TODO: 
-Finish styling buttons on home page, travel page
-Build detailed schedule page, attire, gallery, registry
+Photos enlarged when clicked on with captions showing
 
 
 
 
 Info to include: 
-Closest Airports 
-- Cedar Rapids, Quad Cities, St Louis 
-Info for block hotel rooms if needed
+Info for block hotel rooms once we get it
 
 Link to Wedding Registry
 Zola: https://www.zola.com/registry/hannahandmilesfebruary27 (maybe the right link)
@@ -19,7 +16,4 @@ Gallery - Dating, Engagement, and eventually wedding photos, with info of how to
 
 
 
-Photos: 
-Owen silly at jazz
-Include one with us and Caleb
-First date 
+
