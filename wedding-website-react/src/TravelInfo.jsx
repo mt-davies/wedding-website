@@ -1,8 +1,37 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 
+
+const copyTextToClipboard = async (text) => {
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return;
+    } catch {
+      // Fall back for browsers or contexts without clipboard permission.
+    }
+  }
+
+  const fallbackInput = document.createElement('textarea');
+  fallbackInput.value = text;
+  fallbackInput.setAttribute('readonly', '');
+  fallbackInput.style.position = 'fixed';
+  fallbackInput.style.left = '-9999px';
+  fallbackInput.style.opacity = '0';
+  document.body.appendChild(fallbackInput);
+
+  try {
+    fallbackInput.select();
+    fallbackInput.setSelectionRange(0, text.length);
+
+    if (!document.execCommand('copy')) {
+      throw new Error('Clipboard copy was unsuccessful.');
+    }
+  } finally {
+    fallbackInput.remove();
+  }
+};
 
 const TravelInfo = () => {
   const [airports, setAirports] = useState([]);
@@ -11,6 +40,10 @@ const TravelInfo = () => {
 
   const [selectedValue, setSelectedValue] = useState('recommended');
   const [hasSelected, setHasSelected] = useState(false);
+  const [copyNotice, setCopyNotice] = useState('');
+  const copyNoticeTimeout = useRef(null);
+
+  useEffect(() => () => clearTimeout(copyNoticeTimeout.current), []);
 
   useEffect(() => {
     const loadAirports = async () => {
@@ -50,6 +83,19 @@ const handleChange = (event) => {
   setSelectedValue(event.target.value);
 };
 
+const handleCopyAddress = async () => {
+  const address = '1875 Mulholland St., Nauvoo, IL 62354';
+
+  try {
+    await copyTextToClipboard(address);
+    setCopyNotice('Copied to Clipboard');
+  } catch {
+    setCopyNotice('Unable to copy address. Please copy it manually.');
+  }
+
+  clearTimeout(copyNoticeTimeout.current);
+  copyNoticeTimeout.current = setTimeout(() => setCopyNotice(''), 2500);
+};
 
 
 
@@ -60,8 +106,18 @@ const handleChange = (event) => {
 
       <h1>Travel Information</h1>
 
-      <h2 style={{marginTop: "60px", marginBottom: "20px", fontSize: "35px"}}>Block Hotel Rooms</h2>
-      <p>There is a strong possibility that we will have block hotel rooms available in Nauvoo for family and friends traveling long distances. More information to come. <a href="mailto:kilometerandpalindrome@gmail.com">Contact us</a> if you think you will need a hotel for the night before and/or after the wedding. </p>
+      <h2 style={{marginTop: "60px", marginBottom: "20px", fontSize: "35px"}}>Hotel Rooms</h2>
+      <p>If you need a place to stay the night of February 26th and/or 27th, The Inn at Old Nauvoo (<button type="button" className="copy-address-link" onClick={handleCopyAddress}>1875 Mulholland St., Nauvoo, IL 62354</button>) is your best option. There are many sizes of rooms and plenty of them available. You may book a room here: <a target="_blank" rel="noopener" href="https://innatoldnauvoo.booking.site/" >innatoldnauvoo.booking.site</a></p>
+      <p>You may also call them at <a href="tel:+12174536527">1-217-453-6527</a> and reference the McGinty-Davies wedding, but the website may still give the cheaper rate. </p>
+{/* <a href="tel:+12174536527">1-217-453-6527</a> */}
+      {copyNotice && (
+        <div
+          className={`clipboard-toast${copyNotice === 'Copied to Clipboard' ? '' : ' clipboard-toast-error'}`}
+          role={copyNotice === 'Copied to Clipboard' ? 'status' : 'alert'}
+        >
+          {copyNotice}
+        </div>
+      )}
 
 
 <h2 style={{marginTop: "60px", marginBottom: "20px", fontSize: "35px"}}>Notes for Drivers</h2>

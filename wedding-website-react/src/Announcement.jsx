@@ -7,6 +7,7 @@ import Footer from './Footer';
 
 const Announcement = () => {
 
+  const showTravelInfoBadge = new Date().getFullYear() <= 2026;
 
   const [daysUntil, setDaysUntil] = useState("");
   const [hoursUntil, setHoursUntil] = useState("");
@@ -97,7 +98,10 @@ const Announcement = () => {
 
 
 
-        <Link to="/travel" className="image-link travel-image">Travel Info</Link>
+        <Link to="/travel" className="image-link travel-image">
+          {showTravelInfoBadge && <span className="new-info-badge" aria-hidden="true">New Hotel Info</span>}
+          Travel Info
+        </Link>
         
         {true && <Link to="/schedule" className="image-link temple-image">Schedule</Link>}
 

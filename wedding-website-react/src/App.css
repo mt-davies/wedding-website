@@ -287,6 +287,62 @@
   filter: brightness(1.15);
 }
 
+.travel-image {
+  position: relative;
+}
+
+.new-info-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 6px 10px 6px 22px;
+  border-radius: 999px;
+  background: #b4232f;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  animation: new-info-glimmer 1.8s ease-in-out infinite;
+}
+
+.new-info-badge::before,
+.new-info-badge::after {
+  position: absolute;
+  color: #fff;
+  content: '✦';
+}
+
+.new-info-badge::before {
+  top: 5px;
+  left: 7px;
+  font-size: 12px;
+}
+
+.new-info-badge::after {
+  top: 2px;
+  left: 16px;
+  font-size: 8px;
+}
+
+@keyframes new-info-glimmer {
+  0%, 100% {
+    filter: brightness(1);
+    transform: scale(1);
+  }
+
+  50% {
+    filter: brightness(1.2);
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .new-info-badge {
+    animation: none;
+  }
+}
+
 .frog-image {
   background:
     linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
@@ -349,6 +405,69 @@
   box-shadow: 0 4px 12px rgba(30, 103, 90, 0.12);
   font-family: var(--sans);
   font-size: 18px;
+}
+
+.copy-address-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.copy-address-link:hover {
+  color: #000;
+}
+
+.copy-address-link:focus-visible {
+  outline: 2px solid var(--color-eucalyptus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.clipboard-toast {
+  position: fixed;
+  z-index: 1100;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 32px);
+  box-sizing: border-box;
+  padding: 12px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: var(--color-eucalyptus);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+  font-size: 16px;
+  line-height: 1.4;
+  animation: clipboard-toast-in 180ms ease-out;
+}
+
+.clipboard-toast-error {
+  background: #8b2525;
+}
+
+@keyframes clipboard-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clipboard-toast {
+    animation: none;
+  }
 }
 
 .airport-card {
