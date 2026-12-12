@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { LuExternalLink } from "react-icons/lu";
+import Navbar from './Navbar';
+import Footer from './Footer';
 
 
 const GuestInfo = () => {
@@ -11,7 +13,7 @@ const GuestInfo = () => {
     return (
         <div>
 
-            <Link to="/" style={{ color: 'black' }}>Back to Home</Link>
+            <Navbar></Navbar>
 
             <h2 className='guest-info-header'>Attire</h2>
 
@@ -43,6 +45,7 @@ const GuestInfo = () => {
 
 
             <p></p>
+            <Footer></Footer>
         </div>
     );
 };

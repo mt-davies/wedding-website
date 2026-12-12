@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import Navbar from './Navbar';
+import Footer from './Footer';
 
 
 const Schedule = () => {
@@ -14,7 +16,7 @@ const Schedule = () => {
     return (
         <div>
 
-            <Link to="/" style={{ color: 'black' }}>Back to Home</Link>
+<Navbar></Navbar>
 
             <h1>Schedule</h1>
 
@@ -70,6 +72,7 @@ const Schedule = () => {
             </div>
 
             <br></br>
+            <Footer></Footer>
         </div>
     );
 };

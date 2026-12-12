@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
+import Navbar from './Navbar';
+import Footer from './Footer';
 
 
 
@@ -52,10 +54,13 @@ const Announcement = () => {
   return (
 
 
-    <div>
+    <>
 
       <br></br>
 
+      <Navbar></Navbar>
+
+      <main>
       <h1 style={{ fontFamily: "var(--font-cursive)", fontSize: "clamp(2.25rem, 7vw, 5rem)" }}>Hannah McGinty</h1>
       <h3 style={{ fontFamily: "var(--font-cursive)" }}>and</h3>
       <h1 style={{ fontFamily: "var(--font-cursive)", fontSize: "clamp(2.25rem, 7vw, 5rem)" }}>Miles Davies</h1>
@@ -100,14 +105,21 @@ const Announcement = () => {
 
         {true && <Link to="/registry" className="image-link frog-image">Gift Registry</Link>}
 
-        {false && <Link to="/gallery" className="image-link looking-at-temple-image">Gallery</Link>}
+
+      </div>
+
+      <div className="homepage-button-single-link">
+        {true && <Link to="/gallery" className="image-link looking-at-temple-image">Gallery</Link>}
 
       </div>
 
 
       <br></br>
+      </main>
 
-    </div>
+      <Footer></Footer>
+
+    </>
 
 
 

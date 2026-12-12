@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import Navbar from './Navbar';
+import Footer from './Footer';
 
 
 const TravelInfo = () => {
@@ -54,7 +56,7 @@ const handleChange = (event) => {
   return (
     <div>
 
-      <Link to="/" style={{color: 'black'}}>Back to Home</Link>
+      <Navbar></Navbar>
 
       <h1>Travel Information</h1>
 
@@ -91,9 +93,10 @@ const handleChange = (event) => {
       <br></br>
 
       
-
+      
 
       <br></br>
+      <Footer></Footer>
     </div>
   );
 };
