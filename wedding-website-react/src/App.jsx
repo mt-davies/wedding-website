@@ -62,6 +62,13 @@ function App() {
           />
 
           <Route
+            path="/guest-info"
+            element={
+              <GuestInfo />
+            }
+          />
+
+          <Route
             path="/colors"
             element={
               <Colors />
