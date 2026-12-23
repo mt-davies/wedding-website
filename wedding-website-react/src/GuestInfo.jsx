@@ -17,10 +17,12 @@ const GuestInfo = () => {
 
             <h2 className='guest-info-header'>Attire</h2>
 
-            <p>Most guests should wear their Sunday best. You do not need to wear the wedding colors unless you are part of the wedding party or immediate family. Just don't wear a white dress unless you're the bride 😉</p>
+            <p>Most guests should wear their Sunday best. You do not need to wear the <a href="..\wedding-colors.pdf" target="_blank" rel="noopener">wedding colors </a>
+                 unless you are part of the wedding party or immediate family. </p>
+            <p><strong>Please no white, off-white, or cream color dresses </strong>(even if they have flowers or other patterns) unless you are the bride.</p>
             {/* <p>Most guests should wear their Sunday best. You do not need to wear the wedding colors (but they are <Link to="/colors">here</Link> if you would like to) unless you are part of the wedding party or immediate family. Just don't wear a white dress unless you're the bride 😉</p> */}
 
-            <p>Bonus points for wearing clothes you can dance in. "Be prepared to bust a move!" </p>
+            <p>Bonus points for wearing clothes you can dance in. Be prepared to bust a move! </p>
             <a className='button-link' target="_blank" rel="noopener" href='https://docs.google.com/document/d/1BWyIsdNy17RWUSm3ED6dgebT1WgfgngWVcD-pyHLb1I/edit?usp=sharing'>Attire information for family and wedding party <LuExternalLink aria-hidden="true" size={14} /></a>
 
             <h2 className='guest-info-header'>Kids</h2>
@@ -30,11 +32,11 @@ const GuestInfo = () => {
             <h2 className='guest-info-header'>Parking</h2>
             <p>There is plenty of parking near the church where the reception/ring ceremony is held. Do not park on the street in front of the temple.</p>
 
-            <img className="guest-info-images" src='..\images\parking_map.png'></img>
+            <a href="..\images\parking_map.png" target="_blank" rel="noopener"><img className="guest-info-images" src='..\images\parking_map.png'></img></a>
             <p></p>
 
             <div>
-                <Link to="/travel" className='button-link' href='https://www.zola.com/registry/hannahandmilesfebruary27 '>More Travel Info</Link>
+                <Link to="/travel" className='button-link' >More Travel Info</Link>
             </div>
 
             <h2 className='guest-info-header'>Contact Us</h2>
