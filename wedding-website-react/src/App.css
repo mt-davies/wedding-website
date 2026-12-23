@@ -735,3 +735,25 @@ main {
 .footer {
   margin-top: auto;
 }
+
+.update-card {
+  width: 95%;
+  max-width: 800px;
+  box-sizing: border-box;
+  margin: 24px auto;
+  padding: 20px;
+  text-align: left;
+  border: 1px solid var(--color-apricot);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--color-eucalyptus);
+  box-shadow: 0 4px 12px rgba(30, 103, 90, 0.12);
+  font-family: var(--sans);
+  font-size: 18px;
+}
+
+.update-card-urgent {
+  background: #fff0f0;
+  border: 2px solid #b42318;
+  color: #7a1712;
+}

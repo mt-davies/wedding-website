@@ -151,10 +151,12 @@ const Announcement = () => {
 
           {isLoading && <p>Loading updates...</p>}
           {error && <p>{error}</p>}
-          {!isLoading && !error && updates.map((update) => (
-            <div className="update-card" key={update.title}>
+          {!isLoading && !error && [...updates].sort((first, second) => (
+            new Date(second.date) - new Date(first.date)
+          )).map((update) => (
+            <div className={`update-card${update["urgent-alert"] ? " update-card-urgent" : ""}`} key={update.title}>
               <h4>{update.title}</h4>
-              <p>{update.date}</p>
+              <p>{`${update.date.slice(5, 7)}/${update.date.slice(8, 10)}/${update.date.slice(2, 4)}`}</p>
               <p>{update.description}</p>
               {update["more-info-link"] && (
                 <Link to={update["more-info-link"]}>More Info</Link>
