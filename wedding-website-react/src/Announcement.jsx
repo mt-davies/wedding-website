@@ -16,8 +16,11 @@ const Announcement = () => {
 
   const [weddingTime, setWeddingTime] = useState("2027-02-27T16:00:00.000Z"); //10 am Nauvoo time, aka 16:00 UTC
 
-  useEffect(() => {
+  const [updates, setUpdates] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState('');
 
+  useEffect(() => {
 
     const calculateTimeUntil = () => {
 
@@ -47,6 +50,26 @@ const Announcement = () => {
 
   }, []);
 
+  useEffect(() => {
+    const loadUpdates = async () => {
+      try {
+        const response = await fetch(`${import.meta.env.BASE_URL}updates.json`);
+
+        if (!response.ok) {
+          throw new Error(`Request failed with status ${response.status}`);
+        }
+
+        setUpdates(await response.json());
+      } catch {
+        setError('Update information could not be loaded.');
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    loadUpdates();
+  }, []);
+
 
 
 
@@ -62,63 +85,86 @@ const Announcement = () => {
       <Navbar></Navbar>
 
       <main>
-      <h1 style={{ fontFamily: "var(--font-cursive)", fontSize: "clamp(2.25rem, 7vw, 5rem)" }}>Hannah McGinty</h1>
-      <h3 style={{ fontFamily: "var(--font-cursive)" }}>and</h3>
-      <h1 style={{ fontFamily: "var(--font-cursive)", fontSize: "clamp(2.25rem, 7vw, 5rem)" }}>Miles Davies</h1>
-      <h2 style={{ fontStyle: "italic" }}> are getting married!</h2>
+        <h1 style={{ fontFamily: "var(--font-cursive)", fontSize: "clamp(2.25rem, 7vw, 5rem)" }}>Hannah McGinty</h1>
+        <h3 style={{ fontFamily: "var(--font-cursive)" }}>and</h3>
+        <h1 style={{ fontFamily: "var(--font-cursive)", fontSize: "clamp(2.25rem, 7vw, 5rem)" }}>Miles Davies</h1>
+        <h2 style={{ fontStyle: "italic" }}> are getting married!</h2>
 
 
-      <div className="main-image-container">
-        <img
-          className="main-image"
-          src="..\images\gallery\IMG_20260907_111453.jpg"
-          alt="Wedding Announcement"
-        ></img>
-
-
-
-
-        <p className="main-image-text">{daysUntil} {daysUntil === "" ? "" : daysUntil == 1 ? "Day " : "Days "}
-          {hoursUntil} {hoursUntil === "" ? "" : hoursUntil == 1 ? "Hour " : "Hours "}
-          {minutesUntil} {minutesUntil === "" ? "" : minutesUntil == 1 ? "Minute " : "Minutes "}
-          {secondsUntil} {secondsUntil === "" ? "" : secondsUntil == 1 ? "Second " : "Seconds "}
-        </p>
-
-
-      </div>
-
-      <br></br>
-      <h2>February 27, 2027</h2>
-      <h2>Nauvoo, Illinois</h2>
-
-
-      <div className="homepage-button-links">
-
-        {/* <a className="image-link tree-image" href="https://www.zola.com/wedding-planning/digital-save-the-date/Wj2Z4wO48">Request an Invite</a> */}
+        <div className="main-image-container">
+          <img
+            className="main-image"
+            src="..\images\gallery\IMG_20260907_111453.jpg"
+            alt="Wedding Announcement"
+          ></img>
 
 
 
-        <Link to="/travel" className="image-link travel-image">
-          {showTravelInfoBadge && <span className="new-info-badge" aria-hidden="true">New Hotel Info</span>}
-          Travel Info
-        </Link>
-        
-        {true && <Link to="/schedule" className="image-link temple-image">Schedule</Link>}
 
-        {true && <Link to="/guestinfo" className="image-link guest-info-image">Guest Info</Link>}
-
-        {true && <Link to="/registry" className="image-link frog-image">Gift Registry</Link>}
+          <p className="main-image-text">{daysUntil} {daysUntil === "" ? "" : daysUntil == 1 ? "Day " : "Days "}
+            {hoursUntil} {hoursUntil === "" ? "" : hoursUntil == 1 ? "Hour " : "Hours "}
+            {minutesUntil} {minutesUntil === "" ? "" : minutesUntil == 1 ? "Minute " : "Minutes "}
+            {secondsUntil} {secondsUntil === "" ? "" : secondsUntil == 1 ? "Second " : "Seconds "}
+          </p>
 
 
-      </div>
+        </div>
 
-      <div className="homepage-button-single-link">
-        {true && <Link to="/gallery" className="image-link looking-at-temple-image">Gallery</Link>}
+        <br></br>
+        <h2>February 27, 2027</h2>
+        <h2>Nauvoo, Illinois</h2>
 
-      </div>
+
+        <div className="homepage-button-links">
+
+          {/* <a className="image-link tree-image" href="https://www.zola.com/wedding-planning/digital-save-the-date/Wj2Z4wO48">Request an Invite</a> */}
 
 
-      <br></br>
+
+          <Link to="/travel" className="image-link travel-image">
+            {showTravelInfoBadge && <span className="new-info-badge" aria-hidden="true">New Hotel Info</span>}
+            Travel Info
+          </Link>
+
+          {true && <Link to="/schedule" className="image-link temple-image">Schedule</Link>}
+
+          {true && <Link to="/guestinfo" className="image-link guest-info-image">Guest Info</Link>}
+
+          {true && <Link to="/registry" className="image-link frog-image">Gift Registry</Link>}
+
+
+        </div>
+
+        <div className="homepage-button-single-link">
+          {true && <Link to="/gallery" className="image-link looking-at-temple-image">Gallery</Link>}
+
+        </div>
+
+
+        <br></br>
+
+
+
+        {/* Updates section */}
+        <div>
+          <h3>Updates</h3>
+
+          {isLoading && <p>Loading updates...</p>}
+          {error && <p>{error}</p>}
+          {!isLoading && !error && [...updates].sort((first, second) => (
+            new Date(second.date) - new Date(first.date)
+          )).map((update) => (
+            <div className={`update-card${update["urgent-alert"] ? " update-card-urgent" : ""}`} key={update.title}>
+              <h4>{update.title}</h4>
+              <p>{`${update.date.slice(5, 7)}/${update.date.slice(8, 10)}/${update.date.slice(2, 4)}`}</p>
+              <p>{update.description}</p>
+              {update["more-info-link"] && (
+                <Link to={update["more-info-link"]}>More Info</Link>
+              )}
+            </div>
+          ))}
+        </div>
+
       </main>
 
       <Footer></Footer>
