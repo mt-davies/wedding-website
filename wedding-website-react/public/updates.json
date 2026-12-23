@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Hotel Information Now Available!", 
+    "date": "2026-12-11",
+    "description": "If you need a place to stay the night before or after the wedding, hotel information is now available on the travel page. Guests will be staying at The Inn at Old Nauvoo. Book your stay now!",
+    "more-info-link": "/travel",
+    "urgent-alert": false
+  },  
+  {
+    "title": "Clarification on attire: No Off-White Colored Dresses", 
+    "date": "2026-12-22",
+    "description": "We'd like to clarify what colors are acceptable for any guests. Please no white, off-white, or cream color dresses, even if they have flower patterns or other prominent colors. If you are not part of the wedding party, any other colors are acceptable!",
+    "more-info-link": "/travel",
+    "urgent-alert": false
+  }
+
+]
