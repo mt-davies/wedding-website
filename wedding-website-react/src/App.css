@@ -728,6 +728,29 @@
   flex-direction: column;
 }
 
+.frog-rain {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.falling-image {
+  position: absolute;
+  top: -70px;
+  height: auto;
+  animation: frog-fall linear forwards;
+  user-select: none;
+  will-change: transform;
+}
+
+@keyframes frog-fall {
+  to {
+    transform: translateY(calc(100vh + 100px)) rotate(var(--frog-rotation));
+  }
+}
+
 main {
   flex: 1;
 }
