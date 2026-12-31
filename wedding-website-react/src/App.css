@@ -631,13 +631,44 @@
 }
 
 .gallery-image-container {
+  position: relative;
   margin-bottom: 1rem;
+  /* Prevents blue tap highlight box on mobile */
+  -webkit-tap-highlight-color: transparent; 
 }
 
 .gallery-image {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.overlay-text {
+  position: absolute;
+  inset: 0; /* Shorthand for top: 0, right: 0, bottom: 0, left: 0 */
+  background-color: rgba(0, 0, 0, 0.65);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+  
+  /* Hidden by default */
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+/* Show when tapped (mobile & desktop click) */
+.gallery-image-container.is-active .overlay-text {
+  opacity: 0.75;
+}
+
+/* Show on hover ONLY for devices with a true mouse/pointer */
+@media (hover: hover) {
+  .gallery-image-container:hover .overlay-text {
+    opacity: 0.75;
+  }
 }
 
 .navbar {

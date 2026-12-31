@@ -93,23 +93,34 @@ const Gallery = () => {
   const config = collections[collection];
   const sortedImages = config
     ? [...images].sort((first, second) => {
-        const dateOrder = first.date.localeCompare(second.date);
-        const byDate = config.dateOrder === 'desc' ? -dateOrder : dateOrder;
+      const dateOrder = first.date.localeCompare(second.date);
+      const byDate = config.dateOrder === 'desc' ? -dateOrder : dateOrder;
 
-        return byDate || first.filename.localeCompare(second.filename);
-      })
+      return byDate || first.filename.localeCompare(second.filename);
+    })
     : images;
   const galleryColumns = Array.from({ length: columnCount }, () => []);
   sortedImages.forEach((image, index) => {
     galleryColumns[index % columnCount].push(image);
   });
 
+  const [activeImages, setActiveImages] = useState(() => new Set());
+
+  const toggleImage = (filename) => {
+    setActiveImages((current) => {
+      const next = new Set(current);
+      if (next.has(filename)) next.delete(filename);
+      else next.add(filename);
+      return next;
+    });
+  };
+
   return (
     <div>
 
       <Navbar></Navbar>
 
-      
+
 
       <h2>{config?.title || (collection ? `${collection[0].toUpperCase()}${collection.slice(1)} Gallery` : 'Gallery')}</h2>
 
@@ -120,12 +131,21 @@ const Gallery = () => {
           {galleryColumns.map((column, columnIndex) => (
             <div className="gallery-column" key={columnIndex}>
               {column.map((image) => (
-                <div className="gallery-image-container" key={image.filename}>
+                <div
+                  className={`gallery-image-container ${activeImages.has(image.filename) ? 'is-active' : ''}`}
+                  onClick={() => toggleImage(image.filename)}
+                  key={image.filename}
+                >
                   <img
                     className="gallery-image"
                     src={`${import.meta.env.BASE_URL}images/gallery/${collection}/${encodeURIComponent(image.filename)}`}
                     alt={image.caption || image.filename}
                   />
+                  {image.caption?.trim() && (
+                    <div className="overlay-text">
+                      <p>{image.caption}</p>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
